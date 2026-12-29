@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><title>Yeşilay Eskişehir 2026</title>
+<style>html,body{margin:0;background:#111}canvas{height:100vh;display:block;margin:auto}</style>
+<canvas id="v" width="1080" height="1920"></canvas>
+<script src="lib.js"></script><script src="scenes1.js"></script><script src="scenes2.js"></script><script src="main.js"></script>
+<script>init().then(()=>{ if(location.hash==='#play'){const s=performance.now();(function f(){render(((performance.now()-s)/1000)%DUR);requestAnimationFrame(f)})()} })</script></html>
