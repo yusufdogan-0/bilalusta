@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Menemenci Bilal Usta Menü</title>
+<meta name="claude:search" content="Menemenci Bilal Usta restoranının sayfa çevirmeli dijital QR menüsü. Çakallı menemeni, tost, yumurta, diğer yiyecekler, sıcak ve soğuk içecekler fiyatlarıyla fotoğraflı sayfalarda yer alır; ziyaretçi sayfaları kaydırarak çevirir veya alttaki listeden bölüm seçer. Flipbook, katalog menü.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Menemenci Bilal Usta menüsü ve güncel fiyatlar: Çakallı menemeni, tost, yumurta çeşitleri, kahvaltı ve içecekler.">
+<meta name="theme-color" content="#15181F">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="sahne" aria-label="Menü sayfaları"></main>
+<nav id="cubuk" aria-label="Menü gezinme">
+  <button id="geri" aria-label="Önceki sayfa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="bolum" aria-expanded="false" aria-controls="dizin"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b></b><i></i></button>
+  <button id="ileri" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <a id="pdf" href="bilal-usta-menu.pdf" download aria-label="Menüyü PDF olarak indir"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>PDF</span></a>
+  <div id="dizin" hidden></div>
+</nav>
+<script src="menu-data.js"></script>
+<script src="vendor/page-flip.browser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
