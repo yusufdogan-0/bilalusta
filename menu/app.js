@@ -30,16 +30,16 @@
       ? b.fotolar.map((f) => `<figure><img src="${kacis(f.src)}" alt=""><figcaption>${kacis(f.etiket)}</figcaption></figure>`).join('')
       : `<img src="${kacis(foto.src)}" alt="" style="object-position:${foto.konum || 'center'}">`;
     return `<section class="sayfa ${i % 2 ? 'sag' : 'sol'}" aria-label="${kacis(b.ad)}"><div class="ic">
-      <div class="foto ${b.fotolar.length > 1 ? 'ikili' : ''}" style="height:${b.fotoBoy}cqw">${gorsel}<h2 style="font-size:var(--b${i},12cqw)">${kacis(b.ad)}</h2>${vitrin ? uste(vitrin) : ''}</div>
+      <div class="foto ${b.fotolar.length > 1 ? 'ikili' : ''}" style="height:${b.fotoBoy}cqw">${gorsel}<h2 style="font-size:var(--b${i},12cqw)">${kacis(b.ad)}</h2>${vitrin ? uste(vitrin) : ''}<img class="logo" src="img/logo.svg" alt=""></div>
       ${listeler[b.duzen](b, urunler)}
-      <div class="dip"><img src="img/logo-yatay.svg" alt="Menemenci Bilal Usta"><span>${i + 2}</span></div>
+      <div class="dip">${i + 2}</div>
     </div></section>`;
   };
 
   const sayfalar = [
-    `<section class="sayfa kapak" aria-label="Kapak"><div class="ic"><img class="tava" src="img/tava.svg" alt=""><img class="yazi" src="img/yazi.svg" alt="Menemenci Bilal Usta"><p>Menü</p></div></section>`,
+    `<section class="sayfa kapak" aria-label="Kapak"><div class="ic"><img src="img/logo.svg" alt="Menemenci Bilal Usta"><p>Menü</p></div></section>`,
     ...MENU.map(bolumSayfasi),
-    `<section class="sayfa arka" aria-label="Arka kapak"><div class="ic"><img src="img/logo-dikey-beyaz.svg" alt="Menemenci Bilal Usta"></div></section>`,
+    `<section class="sayfa arka" aria-label="Arka kapak"><div class="ic"><img src="img/logo-zeminsiz.svg" alt="Menemenci Bilal Usta"></div></section>`,
   ];
   const adlar = ['Kapak', ...MENU.map((b) => b.ad), 'Arka kapak'];
 
@@ -50,6 +50,7 @@
     const cizim = document.createElement('canvas').getContext('2d');
     cizim.font = `900 100px ${getComputedStyle(document.documentElement).getPropertyValue('--baslik')}`;
     yazilar.forEach((y, i) => document.documentElement.style.setProperty(`--b${i}`, `${(9200 / cizim.measureText(y).width).toFixed(2)}cqw`));
+    document.documentElement.style.setProperty('--bm', `${(9000 / cizim.measureText('MENÜ').width).toFixed(2)}cqw`);
   };
 
   /* ---------- Kitap ---------- */

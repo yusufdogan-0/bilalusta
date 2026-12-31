@@ -13,7 +13,7 @@ window.MENU = [
     id: 'cakalli-menemeni',
     ad: 'Çakallı Menemeni',
     duzen: 'porsiyon',
-    fotoBoy: 45,
+    fotoBoy: 46,
     fotolar: [{ src: 'img/menemen.jpg', konum: '50% 78%' }],
     secenekler: ['Tek kişilik', 'Çift kişilik', 'Üç kişilik'],
     urunler: [
@@ -27,7 +27,7 @@ window.MENU = [
     id: 'tost-cesitleri',
     ad: 'Tost Çeşitleri',
     duzen: 'cift',
-    fotoBoy: 56,
+    fotoBoy: 57,
     fotolar: [{ src: 'img/tost.jpg', etiket: 'Ordu tost ekmeği' }, { src: 'img/bazlama.jpg', etiket: 'Bazlama ekmeği' }],
     sutunlar: ['Ordu', 'Bazlama'],
     urunler: [
@@ -42,7 +42,7 @@ window.MENU = [
     id: 'yumurta-cesitleri',
     ad: 'Yumurta Çeşitleri',
     duzen: 'tekli',
-    fotoBoy: 64,
+    fotoBoy: 68,
     fotolar: [{ src: 'img/yumurta.jpg', konum: '45% 60%' }],
     urunler: [
       { ad: 'Sahanda Yumurta', aciklama: 'Tereyağı, iki adet yumurta', fiyat: 200 },
@@ -84,7 +84,7 @@ window.MENU = [
     id: 'soguk-icecekler',
     ad: 'Soğuk İçecekler',
     duzen: 'sade',
-    fotoBoy: 74,
+    fotoBoy: 78,
     fotolar: [{ src: 'img/portakal.jpg', konum: '50% 70%' }],
     urunler: [
       { ad: 'Taze Sıkma Portakal Suyu', fiyat: 150, vitrin: true },
