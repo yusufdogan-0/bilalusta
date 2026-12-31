@@ -17,4 +17,5 @@ node pdf-olustur.mjs
 
 Bir bölüme doğrudan bağlantı: `index.html#tost-cesitleri`, `#yumurta-cesitleri`, `#soguk-icecekler` …
 
-Sayfa çevirme: [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT). Yazı tipleri: Big Shoulders Display ve Red Hat Text (OFL).
+Sayfa çevirme efekti `cevir.js` içindedir, dış kütüphane kullanmaz. Hızı `SURE`, kıvrımı `KIVRIM` değeriyle ayarlanır.
+Yazı tipleri: Kaushan Script, Urbanist, ₺ işareti için Montserrat (hepsi OFL).

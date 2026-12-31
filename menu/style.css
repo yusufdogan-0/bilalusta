@@ -1,105 +1,137 @@
-@font-face{font-family:"Big Shoulders";src:url(fonts/big-shoulders-display-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Big Shoulders";src:url(fonts/big-shoulders-display-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
-@font-face{font-family:"Red Hat Text";src:url(fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Red Hat Text";src:url(fonts/red-hat-text-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Kaushan Script";src:url(fonts/kaushan-script-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"Kaushan Script";src:url(fonts/kaushan-script-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:Urbanist;src:url(fonts/urbanist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Urbanist;src:url(fonts/urbanist-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:Urbanist;font-style:italic;src:url(fonts/urbanist-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:Urbanist;font-style:italic;src:url(fonts/urbanist-latin-ext-wght-italic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:Urbanist;font-style:italic;src:url(fonts/lira.woff2) format("woff2");font-weight:100 900;unicode-range:U+20BA} /* ₺ */
 
 :root{
-  --sari:#FFB01F; --siyah:#14161A; --beyaz:#fff; --zemin:#D9D8D4; --soluk:#F3F2EF; --metin:#3E4046;
-  --baslik:"Big Shoulders","Arial Narrow",Impact,sans-serif;
-  --govde:"Red Hat Text",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --cubuk:56px;
+  --sari:#FFB01F; --siyah:#14161A; --beyaz:#fff; --masa:#D9D8D4;
+  --firca:"Kaushan Script","Brush Script MT",cursive;
+  --govde:Urbanist,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{color-scheme:light;background:var(--zemin);color:var(--siyah);font-family:var(--govde);display:flex;flex-direction:column;overflow:hidden}
+body{color-scheme:light;background:var(--masa);color:var(--siyah);font-family:var(--govde);display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none}
 
-/* ---------- Sahne ---------- */
-#sahne{flex:1;min-height:0;overflow:auto;display:flex;touch-action:pan-y pinch-zoom}
-#sahne>div{margin:auto;flex:none}
-.kaydir{transition:transform .5s ease}
+/* ================= KİTAP ================= */
+#sahne{flex:1;min-height:0;overflow:hidden auto;display:flex;position:relative}
+#kitap{position:relative;margin:auto;flex:none;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+#kitap.tutuldu{cursor:grabbing}
+.yuva,.yaprak{position:absolute;top:0;height:100%}
+.yuva>.sayfa{position:absolute;inset:0}
+.yuva.dolu{box-shadow:0 1.2vmin 3vmin rgb(20 22 26/.28)}
+.yuva::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgb(0 0 0/var(--g,0))}
+/* sırt: ortadaki kıvrım */
+.cift .yuva::before{content:"";position:absolute;z-index:1;top:0;bottom:0;width:9%;pointer-events:none}
+.cift .yuva.sol.dolu::before{right:0;background:linear-gradient(270deg,rgb(0 0 0/.42),rgb(0 0 0/.12) 35%,rgb(255 255 255/.1) 70%,transparent)}
+.cift .yuva.sag.dolu::before{left:0;background:linear-gradient(90deg,rgb(0 0 0/.42),rgb(0 0 0/.12) 35%,rgb(255 255 255/.1) 70%,transparent)}
+.yaprak{transform-style:preserve-3d;pointer-events:none;z-index:3}
+.serit{position:absolute;top:0;left:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.yuz{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.yuz.arka-yuz{transform:rotateY(180deg)}
+.yuz>.sayfa{position:absolute;top:0}
+.yuz::after{content:"";position:absolute;inset:0;background:var(--isik,transparent)}
 
-/* ---------- Sayfa: bütün ölçüler sayfa genişliğine (cqw) bağlıdır ---------- */
-.sayfa{background:var(--beyaz);overflow:hidden}
-.ic{position:absolute;inset:0;container-type:inline-size;display:flex;flex-direction:column}
-.ic>*{flex:none}
+/* ================= SAYFALAR =================
+   Bütün ölçüler sayfa genişliğine (cqw) bağlıdır; sayfa 100 x 171 birimdir. */
+.sayfa{overflow:hidden;background:var(--zemin);color:var(--yazi)}
+.ic{position:absolute;inset:0;container-type:inline-size}
+.siyah{--zemin:var(--siyah);--yazi:#fff;--vurgu:var(--sari);--soluk:#C9C7C1;--cizgi:rgb(255 255 255/.34);--halka:var(--sari);--sap:#fff}
+.sari{--zemin:var(--sari);--yazi:var(--siyah);--vurgu:var(--siyah);--soluk:#3A3018;--cizgi:rgb(20 22 26/.5);--halka:var(--siyah);--sap:var(--siyah)}
 
-.foto{position:relative;background:var(--siyah);overflow:hidden;display:flex}
-.foto img{width:100%;height:100%;object-fit:cover;display:block;flex:1}
-.foto::after{content:"";position:absolute;inset:0 0 auto;height:34cqw;background:linear-gradient(rgb(20 22 26/.86),rgb(20 22 26/.5) 50%,transparent)}
-.foto h2{position:absolute;z-index:1;top:2.6cqw;left:4cqw;margin:0;font:900 12cqw/1.05 var(--baslik);text-transform:uppercase;white-space:nowrap;color:#fff}
+/* Logodaki tava */
+.tava{position:absolute;left:var(--x);top:var(--y);width:var(--d);height:var(--d)}
+.tava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2.6cqw solid var(--halka);background:var(--halka)}
+.tava svg{position:absolute;left:50%;top:50%;width:calc(var(--d)*.72);height:calc(var(--d)*.2);margin-top:calc(var(--d)*-.1);fill:var(--sap);transform-origin:0 50%;transform:rotate(var(--aci)) translateX(calc(var(--d)*.475))}
 
-/* Etiketler: ürün adı sarı, fiyat siyah */
-.ad{display:table;margin:0;padding:1cqw 1.8cqw .7cqw;background:var(--sari);color:var(--siyah);font:800 5.3cqw/1.06 var(--baslik);letter-spacing:.012em;text-transform:uppercase}
-.fiyat{background:var(--siyah);color:#fff;font:800 5.9cqw/1 var(--baslik);letter-spacing:.015em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.aciklama{margin:1.1cqw 0 0;color:var(--metin);font-size:3.6cqw;line-height:1.26;font-weight:450;text-wrap:pretty}
+/* Fırça başlık ve logodaki kuyruk çizgisi */
+.sayfa h2{position:absolute;margin:0;font:400 17cqw/.96 var(--firca);color:var(--vurgu);transform:rotate(-5deg);transform-origin:0 100%;white-space:nowrap}
+.sayfa h2 span{display:block}
+.sayfa h2 span+span{padding-left:6cqw}
+.sayfa h2 svg{display:block;width:62%;height:4.4cqw;margin:1.5cqw 0 0 16%;fill:currentColor}
 
-/* Fotoğrafın üstündeki ürün etiketi */
-.uste{position:absolute;z-index:1;left:0;bottom:5cqw;display:flex;flex-direction:column;align-items:flex-start}
-.uste .ad{padding-left:4cqw;font-size:7cqw}
-.uste .alt{display:flex;align-items:center;background:var(--siyah);color:#fff}
-.uste .fiyat{padding:1.6cqw 2.6cqw 1.6cqw 4cqw;font-size:7.4cqw}
-.uste p{margin:0;padding:1.4cqw 3cqw 1.4cqw 0;font-size:3.5cqw;line-height:1.25;max-width:46cqw}
+.govde{position:absolute;left:6cqw;right:6cqw;top:var(--ust);bottom:var(--alt,5.5cqw);display:flex;flex-direction:column}
+.govde ul{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.satir{display:flex;align-items:baseline;gap:1.8cqw}
+.satir::after{content:"";order:1;flex:1;border-bottom:.55cqw dotted var(--cizgi);transform:translateY(-.6cqw)}
+.satir h3{white-space:nowrap}
+.satir .fiyat{order:2}
+h3{margin:0;font:italic 850 5.5cqw/1.12 var(--govde);letter-spacing:-.005em}
+h3 small{font-size:.8em;font-weight:650}
+.fiyat{margin:0;font:italic 900 6.2cqw/1 var(--govde);color:var(--vurgu);white-space:nowrap;font-variant-numeric:lining-nums}
+.aciklama{margin:.7cqw 0 0;font-size:3.75cqw;line-height:1.27;font-weight:550;color:var(--soluk)}
+.not{position:absolute;margin:0;font-size:3.75cqw;line-height:1.25;font-weight:650;color:var(--soluk)}
 
-/* Ürün listesi */
-.liste{flex:1 1 0;list-style:none;margin:0;padding:3.4cqw 4cqw 2.6cqw;display:flex;flex-direction:column;justify-content:space-between}
-.tekli li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3cqw;align-items:start}
-.tekli .fiyat{min-width:17cqw;padding:2cqw 2.4cqw;text-align:center}
+.porsiyon{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;margin:1.1cqw 0 0}
+.porsiyon div{display:flex;align-items:baseline;gap:1.6cqw}
+.porsiyon dt{font-size:3.9cqw;font-weight:650}
 
-/* Porsiyonlu (3 fiyat) */
-.porsiyon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8cqw;margin:0}
-.porsiyon div{display:flex;align-items:baseline;justify-content:space-between;gap:1cqw;background:var(--siyah);color:#fff;padding:.9cqw 1.9cqw 1cqw}
-.porsiyon dt{font-size:3.3cqw;white-space:nowrap}
-.porsiyon dd{margin:0}
-.porsiyon .fiyat{background:none;font-size:5.7cqw}
-
-/* Ekmek seçenekli (2 fiyat) */
-.ikili{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1cqw}
-.ikili figure{position:relative;margin:0;overflow:hidden}
-.ikili figcaption{position:absolute;left:0;bottom:3cqw;background:var(--siyah);color:#fff;padding:1.2cqw 2.4cqw 1.2cqw 4cqw;font-size:3.7cqw;font-weight:600}
-.ikili figure+figure figcaption{padding-left:2.4cqw}
-.sutun,.cift li{display:grid;grid-template-columns:minmax(0,1fr) 14.4cqw 14.4cqw;column-gap:1cqw}
-.sutun{padding:3cqw 4cqw 0;font-size:3.4cqw;font-weight:650;text-align:center}
+.sutun{display:grid;grid-template-columns:minmax(0,1fr) 14.4cqw 14.4cqw;column-gap:2.8cqw;align-items:end;font-size:3.4cqw;line-height:1.12;font-weight:750;text-align:right;margin-bottom:2.6cqw}
 .sutun span:first-child{grid-column:2}
-.cift{padding-top:1.4cqw}
-.cift li{align-items:start}
-.cift .fiyat{padding:1.9cqw 0;font-size:5.6cqw;text-align:center}
+.cift-fiyat li{display:grid;grid-template-columns:minmax(0,1fr) 14.4cqw 14.4cqw;column-gap:2.8cqw;border-top:.3cqw solid var(--cizgi);padding-top:1.5cqw}
+.cift-fiyat h3{grid-column:1/-1}
+.cift-fiyat .aciklama{font-size:3.55cqw}
+.cift-fiyat .fiyat{font-size:5.7cqw;text-align:right;align-self:center}
 
-/* Sade liste (içecekler) */
-.sade{padding-block:2.4cqw 1.6cqw;padding-inline:0;justify-content:stretch}
-.sade li{flex:1;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:0 4cqw}
-.sade li:nth-child(odd){background:var(--soluk)}
-.sade .ad{background:none;color:var(--siyah);padding:0;font-weight:700;font-size:var(--ad,5.5cqw)}
-.sade .fiyat{background:none;color:var(--siyah);font-weight:900;font-size:calc(var(--ad,5.5cqw)*1.12)}
+/* ---- Sayfaya özel yerleşim ---- */
+.s-cakalli-menemeni .tava{--x:41cqw;--y:-25cqw;--d:64cqw;--aci:171deg}
+.s-cakalli-menemeni h2{left:6cqw;top:43cqw;font-size:12.2cqw}
+.s-cakalli-menemeni .govde{--ust:65cqw;--alt:4.6cqw}
+.s-cakalli-menemeni .not{left:0;top:-35.5cqw;width:32cqw}
 
-.foto .logo{position:absolute;z-index:1;right:3.5cqw;bottom:3.5cqw;width:21cqw;height:auto;flex:none}
-.ikili .logo{display:none} /* ekmek etiketlerinin üstüne gelmesin */
-.dip{padding:0 4cqw 2.6cqw;font:800 5cqw/1 var(--baslik);text-align:right}
-.sol .dip{text-align:left}
+.s-tost-cesitleri .tava{--x:-9cqw;--y:-19cqw;--d:59cqw}
+.s-tost-cesitleri .tava+.tava{--x:48cqw;--y:-16cqw;--d:55cqw}
+.s-tost-cesitleri h2{left:7cqw;top:42.5cqw;font-size:13.4cqw}
+.s-tost-cesitleri .govde{--ust:60cqw;--alt:4.6cqw}
 
-/* ---------- Kapaklar ---------- */
-.kapak{background:var(--sari)}
-.kapak img{position:absolute;width:92cqw;left:4cqw;top:7cqw}
-.kapak p{position:absolute;left:0;right:0;bottom:7cqw;margin:0;text-align:center;color:var(--siyah);font:900 var(--bm,50cqw)/.86 var(--baslik);text-transform:uppercase}
-.arka{background:var(--siyah)}
-.arka img{position:absolute;left:14cqw;width:72cqw;top:50%;transform:translateY(-50%)}
+.s-yumurta-cesitleri .tava{--x:15cqw;--y:113cqw;--d:104cqw;--aci:205deg}
+.s-yumurta-cesitleri h2{left:7cqw;top:6cqw;font-size:14.6cqw}
+.s-yumurta-cesitleri .govde{--ust:42cqw;--alt:61cqw}
 
-/* ---------- Alt çubuk ---------- */
-#cubuk{position:relative;z-index:5;flex:none;height:calc(var(--cubuk) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--siyah);color:#fff;display:flex;align-items:stretch;justify-content:center}
-#cubuk button,#cubuk>a{appearance:none;border:0;background:none;color:inherit;font:600 16px/1.2 var(--govde);text-decoration:none;cursor:pointer;min-width:56px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:10px}
+.s-diger-yiyecekler .tava{--x:-26cqw;--y:-17cqw;--d:77cqw;--aci:-14deg}
+.s-diger-yiyecekler h2{left:7cqw;top:66cqw;font-size:13.4cqw}
+.s-diger-yiyecekler .govde{--ust:90cqw;--alt:9cqw}
+.s-diger-yiyecekler .satir h3{font-size:6cqw}
+.vitrin{position:absolute;left:57cqw;right:5cqw;top:26cqw}
+.vitrin h3{font-size:8.6cqw}
+.vitrin .fiyat{font-size:9cqw;margin-top:1.6cqw}
+
+.s-sicak-icecekler .tava{--x:2cqw;--y:91cqw;--d:112cqw}
+.s-sicak-icecekler h2{left:7cqw;top:12cqw;font-size:14cqw}
+.s-sicak-icecekler .govde{--ust:38cqw;--alt:84cqw}
+.s-sicak-icecekler h3{font-size:6.4cqw}
+.s-sicak-icecekler .fiyat{font-size:7cqw}
+
+.s-soguk-icecekler .tava{--x:60cqw;--y:-20cqw;--d:70cqw}
+.s-soguk-icecekler h2{left:6cqw;top:13cqw;font-size:13.2cqw}
+.s-soguk-icecekler .govde{--ust:58cqw;--alt:6.5cqw}
+.s-soguk-icecekler h3{font-size:5.4cqw}
+
+/* ---- Kapaklar ---- */
+.kapak .amblem{position:absolute;left:5cqw;top:9cqw;width:90cqw}
+.kapak h1{position:absolute;left:0;right:0;bottom:19cqw;margin:0;text-align:center;font:400 34cqw/1 var(--firca);transform:rotate(-5deg)}
+.kapak h1 svg{position:absolute;left:21cqw;bottom:-7cqw;width:60cqw;height:6cqw;fill:currentColor}
+.arka .amblem{position:absolute;left:14cqw;width:72cqw;top:50%;transform:translateY(-50%)}
+
+/* ================= ALT ÇUBUK ================= */
+#cubuk{position:relative;z-index:5;flex:none;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:var(--siyah);color:#fff;display:flex;align-items:stretch;justify-content:center}
+#cubuk button,#cubuk>a{appearance:none;border:0;background:none;color:inherit;font:700 16px/1.2 var(--govde);text-decoration:none;cursor:pointer;min-width:56px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:10px}
 #cubuk svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #cubuk button:disabled{opacity:.3;cursor:default}
+#cubuk [hidden]{display:none}
 #bolum{flex:0 1 460px}
-#bolum b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#bolum i{font-style:normal;font-weight:450;white-space:nowrap;opacity:.8}
-@media(max-width:480px){#cubuk button,#cubuk>a{padding:0 8px;min-width:48px}#cubuk #bolum{flex:1 1 0;gap:8px;padding:0 4px;font-size:15px}#pdf span{display:none}}
+#bolum b{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bolum i{font-style:normal;font-weight:500;white-space:nowrap;opacity:.8}
+@media(max-width:560px){#cubuk button,#cubuk>a{padding:0 8px;min-width:48px}#cubuk #bolum{flex:1 1 0;gap:8px;padding:0 4px}#pdf span,#cubuk #tam{display:none}}
 @media(hover:hover){#cubuk button:not(:disabled):hover,#cubuk>a:hover{background:#2C2F35}}
 :focus-visible{outline:3px solid var(--sari);outline-offset:-3px}
 #dizin{position:absolute;bottom:100%;left:50%;translate:-50% 0;width:min(400px,100vw);background:var(--siyah);padding:8px 0;display:grid;box-shadow:0 -10px 40px rgb(20 22 26/.35)}
-#dizin[hidden]{display:none}
-#cubuk #dizin button{justify-content:space-between;min-height:50px;padding:0 24px;font:700 21px/1 var(--baslik);letter-spacing:.02em;text-transform:uppercase;text-align:left}
+#cubuk #dizin button{justify-content:space-between;min-height:50px;padding:0 24px;font:italic 800 19px/1 var(--govde);text-align:left}
 #cubuk #dizin [aria-current]{background:var(--sari);color:var(--siyah)}
 
-/* ---------- Düz görünüm (PDF üretimi: index.html?duz) ---------- */
+/* ================= DÜZ GÖRÜNÜM (PDF: index.html?duz) ================= */
 @page{size:595pt 1020pt;margin:0}
 .duz,.duz body{height:auto;overflow:visible;display:block;background:none}
 .duz .sayfa{position:relative;width:595pt;height:1020pt;break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}

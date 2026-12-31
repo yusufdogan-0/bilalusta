@@ -11,16 +11,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="sahne" aria-label="Menü sayfaları"></main>
+<main id="sahne" aria-label="Menü sayfaları"><div id="kitap"></div></main>
 <nav id="cubuk" aria-label="Menü gezinme">
   <button id="geri" aria-label="Önceki sayfa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="bolum" aria-expanded="false" aria-controls="dizin"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b></b><i></i></button>
   <button id="ileri" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="tam" hidden aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <a id="pdf" href="bilal-usta-menu.pdf" download aria-label="Menüyü PDF olarak indir"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>PDF</span></a>
   <div id="dizin" hidden></div>
 </nav>
 <script src="menu-data.js"></script>
-<script src="vendor/page-flip.browser.js"></script>
+<script src="cevir.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
