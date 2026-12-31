@@ -2,6 +2,9 @@
 
 `index.html` dosyasını tarayıcıda açmanız yeterli; kurulum gerekmez. Yayına almak için bu klasörün tamamını sitenize yükleyin.
 
+**Ücretsiz yayın (GitHub Pages):** Depoda Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, `/ (root)` → Save.
+Adres: https://yusufdogan-0.github.io/bilalusta/ (masa kartı ve QR kod bu adrese gider: `qr/` klasörü)
+
 | Ne değişecek? | Nereden? |
 | --- | --- |
 | Fiyat, ürün, açıklama | `menu-data.js` |
